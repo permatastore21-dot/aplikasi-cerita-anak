@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buku Cerita Anak</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4A90E2; --bg-color: #F4F7F6; --card-bg: #FFFFFF; --text-main: #333333; --text-muted: #777777; --accent-yellow: #FFD166; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); color: var(--text-main); max-width: 480px; margin: 0 auto; position: relative; height: 100vh; overflow-x: hidden; background-color: #fff; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+        .header { background: linear-gradient(135deg, var(--primary-color), #63A4FF); padding: 30px 20px 40px; border-bottom-left-radius: 30px; border-bottom-right-radius: 30px; color: white; text-align: center; }
+        .header h1 { font-size: 24px; font-weight: 700; margin-bottom: 5px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .content { padding: 20px; margin-top: -20px; }
+        .section-title { font-size: 18px; font-weight: 700; margin-bottom: 15px; color: var(--text-main); }
+        .book-card { background-color: var(--card-bg); border-radius: 20px; padding: 15px; display: flex; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.06); margin-bottom: 15px; cursor: pointer; border: 2px solid transparent; }
+        .book-cover { width: 80px; height: 80px; border-radius: 12px; margin-right: 15px; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 12px; text-align: center; padding: 5px; }
+        .book-info { flex: 1; }
+        .book-title { font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+        .book-author { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+        .read-badge { display: inline-block; background-color: var(--accent-yellow); color: #333; font-size: 10px; font-weight: 700; padding: 4px 10px; border-radius: 20px; }
+        .bottom-nav { position: fixed; bottom: 0; width: 100%; max-width: 480px; background-color: white; display: flex; justify-content: space-around; padding: 15px 0; border-top: 1px solid #EEE; z-index: 10; }
+        .nav-item { text-align: center; color: var(--text-muted); font-size: 12px; cursor: pointer; }
+        .nav-item.active { color: var(--primary-color); font-weight: 700; }
+        .nav-icon { font-size: 20px; margin-bottom: 3px; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <h1>Halo, Bima & Nirbita! 🌟</h1>
+        <p>Ayo baca cerita seru hari ini bersama Ayah dan Bunda</p>
+    </header>
+
+  <main class="content">
+        <h2 class="section-title">Koleksi Cerita Bima & Nirbita</h2>
+
+        <div class="book-card" onclick="openStory('bima-jadi-kakak')">
+            <div class="book-cover" style="background-color: #2D68C4;">Kakak<br>Hebat</div>
+            <div class="book-info">
+                <h3 class="book-title">Kado Istimewa untuk Bima</h3>
+                <p class="book-author">Seri Keluarga Bahagia</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('pesawat-bima')">
+            <div class="book-cover" style="background-color: #E24A4A;">Main<br>Sama</div>
+            <div class="book-info">
+                <h3 class="book-title">Pesawat Bimasena</h3>
+                <p class="book-author">Seri Belajar Berbagi</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('petualangan-warna')">
+            <div class="book-cover" style="background-color: #F1C40F; color: #333;">Warna<br>Warni</div>
+            <div class="book-info">
+                <h3 class="book-title">Petualangan Warna</h3>
+                <p class="book-author">Seri Mengenal Alam</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('kota-balok')">
+            <div class="book-cover" style="background-color: #9B59B6;">Kota<br>Balok</div>
+            <div class="book-info">
+                <h3 class="book-title">Kota Balok Bima</h3>
+                <p class="book-author">Seri Mengenal Bentuk</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('pasukan-gigi')">
+            <div class="book-cover" style="background-color: #1ABC9C;">Gigi<br>Bersih</div>
+            <div class="book-info">
+                <h3 class="book-title">Pasukan Gigi Putih</h3>
+                <p class="book-author">Seri Kebiasaan Baik</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('suara-hewan')">
+            <div class="book-cover" style="background-color: #E67E22;">Suara<br>Hewan</div>
+            <div class="book-info">
+                <h3 class="book-title">Suara Apa Itu?</h3>
+                <p class="book-author">Seri Mengenal Hewan</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('roket-kardus')">
+            <div class="book-cover" style="background-color: #34495E;">Roket<br>Kardus</div>
+            <div class="book-info">
+                <h3 class="book-title">Roket Kardus</h3>
+                <p class="book-author">Seri Imajinasi Anak</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('pohon-brokoli')">
+            <div class="book-cover" style="background-color: #27AE60;">Pohon<br>Ajaib</div>
+            <div class="book-info">
+                <h3 class="book-title">Pohon Dinosaurus</h3>
+                <p class="book-author">Seri Anak Sehat</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('hitung-bintang')">
+            <div class="book-cover" style="background-color: #2980B9;">Bintang<br>Terang</div>
+            <div class="book-info">
+                <h3 class="book-title">Menghitung Bintang</h3>
+                <p class="book-author">Seri Belajar Angka</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+
+        <div class="book-card" onclick="openStory('waktu-tidur')">
+            <div class="book-cover" style="background-color: #8E44AD;">Mimpi<br>Indah</div>
+            <div class="book-info">
+                <h3 class="book-title">Waktunya Tidur</h3>
+                <p class="book-author">Seri Rutinitas Malam</p>
+                <span class="read-badge">Mulai Baca 🚀</span>
+            </div>
+        </div>
+        
+        <div style="height: 60px;"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <div class="nav-item active"><div class="nav-icon">📚</div>Beranda</div>
+        <div class="nav-item"><div class="nav-icon">⭐</div>Koleksi</div>
+        <div class="nav-item"><div class="nav-icon">👤</div>Profil</div>
+    </nav>
+
+    <script>
+        function openStory(bookId) {
+            window.location.href = `read.html?id=${bookId}`;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Membaca Cerita</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary-color: #4A90E2; --bg-color: #F4F7F6; --text-main: #333333; --text-muted: #777777; --btn-disabled: #D1D5DB; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-color); color: var(--text-main); max-width: 480px; margin: 0 auto; position: relative; height: 100vh; display: flex; flex-direction: column; overflow: hidden; background-color: #fff; box-shadow: 0 0 20px rgba(0,0,0,0.05); }
+        .top-nav { display: flex; align-items: center; padding: 15px 20px; background-color: white; z-index: 10; }
+        .back-btn { background: none; border: none; font-size: 16px; font-weight: 700; color: var(--primary-color); cursor: pointer; display: flex; align-items: center; gap: 5px; }
+        .story-title-header { flex: 1; text-align: center; font-weight: 700; font-size: 16px; margin-right: 20px; }
+        .image-container { flex: 1; background-color: #E5E7EB; display: flex; align-items: center; justify-content: center; padding: 10px; overflow: hidden; }
+        .story-image { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 12px; transition: opacity 0.3s ease; }
+       .text-container {
+            height: 42vh; /* Mengambil 42% tinggi layar, sebelumnya hanya 35% */
+            background-color: white;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+            padding: 20px 20px 15px; /* Padding disesuaikan agar ruang lebih lega */
+            box-shadow: 0 -4px 15px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+            margin-top: -20px;
+        }
+
+        .story-text {
+            /* Menggunakan clamp: ukuran minimal 14px, fleksibel menyesuaikan layar, maksimal 17px */
+            font-size: clamp(14px, 4.5vw, 17px); 
+            line-height: 1.5;
+            text-align: center;
+            font-weight: 700;
+            color: var(--text-main);
+            flex: 1;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-bottom: 5px;
+        }
+        .controls { display: flex; justify-content: space-between; align-items: center; padding-top: 15px; border-top: 2px dashed #F3F4F6; }
+        .btn { background-color: var(--primary-color); color: white; border: none; padding: 12px 20px; border-radius: 25px; font-weight: 700; font-size: 14px; cursor: pointer; width: 45%; }
+        .btn:disabled { background-color: var(--btn-disabled); cursor: not-allowed; }
+        .page-indicator { font-size: 14px; font-weight: 700; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <div class="top-nav">
+        <button class="back-btn" onclick="window.location.href='index.html'"><span>&#8592;</span> Kembali</button>
+        <div class="story-title-header" id="headerTitle">Memuat...</div>
+    </div>
+
+    <div class="image-container">
+        <img id="storyImage" src="" alt="Ilustrasi Cerita" class="story-image">
+    </div>
+
+    <div class="text-container">
+        <div id="storyText" class="story-text">Memuat cerita...</div>
+        
+        <div class="controls">
+            <button id="btnPrev" class="btn" onclick="prevPage()">Sebelumnya</button>
+            <span id="pageIndicator" class="page-indicator">...</span>
+            <button id="btnNext" class="btn" onclick="nextPage()">Selanjutnya</button>
+        </div>
+    </div>
+
+    <script src="cerita.js"></script>
+    
+    <script>
+        // Membaca ID dari URL (contoh: read.html?id=pesawat-bima)
+        const urlParams = new URLSearchParams(window.location.search);
+        const bookId = urlParams.get('id');
+
+        // Mengambil data dari cerita.js
+        const bukuDipilih = typeof databaseCerita !== 'undefined' ? databaseCerita[bookId] : null;
+
+        if (!bukuDipilih) {
+            alert('Gagal memuat cerita! Pastikan file cerita.js berada di folder yang sama.');
+            window.location.href = 'index.html';
+        } else {
+            const storyData = bukuDipilih.halaman;
+            let currentPage = 0;
+
+            document.getElementById('headerTitle').textContent = bukuDipilih.judul;
+            const elImage = document.getElementById('storyImage');
+            const elText = document.getElementById('storyText');
+            const elPageIndicator = document.getElementById('pageIndicator');
+            const btnPrev = document.getElementById('btnPrev');
+            const btnNext = document.getElementById('btnNext');
+
+            function updatePage() {
+                elImage.style.opacity = 0;
+                setTimeout(() => {
+                    elImage.src = storyData[currentPage].image;
+elImage.onerror = () => { 
+    elImage.src = 'data:image/svg+xml;charset=UTF-8,%3Csvg xmlns="http://www.w3.org/2000/svg" width="400" height="300" style="background:%23E5E7EB"%3E%3Ctext fill="%23777777" x="50%25" y="50%25" text-anchor="middle" font-size="20" font-family="sans-serif" dy=".3em"%3EIlustrasi Belum Tersedia%3C/text%3E%3C/svg%3E'; 
+};                    elImage.style.opacity = 1;
+                }, 150);
+
+                elText.innerHTML = storyData[currentPage].text.replace(/\n/g, '<br>');
+                elPageIndicator.textContent = `${currentPage + 1} / ${storyData.length}`;
+
+                btnPrev.disabled = currentPage === 0;
+                btnNext.textContent = currentPage === storyData.length - 1 ? 'Selesai' : 'Selanjutnya';
+            }
+
+            function prevPage() {
+                if (currentPage > 0) { currentPage--; updatePage(); }
+            }
+
+            function nextPage() {
+                if (currentPage < storyData.length - 1) {
+                    currentPage++; updatePage();
+                } else {
+                    window.location.href = 'index.html';
+                }
+            }
+
+            // Jalankan halaman pertama
+            updatePage();
+        }
+    </script>
+</body>
+</html>
